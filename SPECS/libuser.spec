@@ -1,6 +1,6 @@
 Name: libuser
 Version: 0.62
-Release: 21%{?dist}
+Release: 23%{?dist}
 Group: System Environment/Base
 License: LGPLv2+
 URL: https://pagure.io/libuser
@@ -40,6 +40,7 @@ Patch4: 0004-Check-negative-return-of-PyList_Size.patch
 Patch5: 0005-files.c-Init-char-name-to-NULL.patch
 Patch6: 0006-merge_ent_array_duplicates-Only-use-values-if-valid.patch
 Patch7: 0007-editing_open-close-fd-after-we-ve-established-its-va.patch
+Patch8: 0008-lgroupmod-Emit-AUDIT_GRP_CHAUTHTOK-not-AUDIT_GRP_MGM.patch
 
 %description
 The libuser library implements a standardized interface for manipulating
@@ -82,6 +83,7 @@ administering user and group accounts.
 %patch5 -p1
 %patch6 -p1
 %patch7 -p1
+%patch8 -p1
 cp %{SOURCE1}  po/ja.po
 cp %{SOURCE2}  po/zh-Hans.po
 cp %{SOURCE3}  po/zh-Hant.po
@@ -164,6 +166,13 @@ LC_ALL=C.UTF-8 python3 -c "import libuser"
 %{_datadir}/gtk-doc/html/*
 
 %changelog
+* Wed Jun 26 2019 Jakub Hrozek <jhrozek@redhat.com> - 0.62-23
+- Actually apply the patch from the previous build
+- Resolves: rhbz#1670997 - Amend the user lifecycle auditing
+
+* Fri Jun  7 2019 Jakub Hrozek <jhrozek@redhat.com> - 0.62-22
+- Resolves: rhbz#1670997 - Amend the user lifecycle auditing
+
 * Fri Nov 30 2018 Jakub Hrozek <jhrozek@redhat.com> - 0.62-21
 - Resolves: rhbz#1608321 - [libuser] RHEL 8.0 Tier 0 Localization
 
