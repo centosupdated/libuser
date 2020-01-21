@@ -1,6 +1,6 @@
 Name: libuser
 Version: 0.62
-Release: 22%{?dist}
+Release: 23%{?dist}
 Group: System Environment/Base
 License: LGPLv2+
 URL: https://pagure.io/libuser
@@ -83,6 +83,7 @@ administering user and group accounts.
 %patch5 -p1
 %patch6 -p1
 %patch7 -p1
+%patch8 -p1
 cp %{SOURCE1}  po/ja.po
 cp %{SOURCE2}  po/zh-Hans.po
 cp %{SOURCE3}  po/zh-Hant.po
@@ -165,6 +166,10 @@ LC_ALL=C.UTF-8 python3 -c "import libuser"
 %{_datadir}/gtk-doc/html/*
 
 %changelog
+* Wed Jun 26 2019 Jakub Hrozek <jhrozek@redhat.com> - 0.62-23
+- Actually apply the patch from the previous build
+- Resolves: rhbz#1670997 - Amend the user lifecycle auditing
+
 * Fri Jun  7 2019 Jakub Hrozek <jhrozek@redhat.com> - 0.62-22
 - Resolves: rhbz#1670997 - Amend the user lifecycle auditing
 
