@@ -1,6 +1,6 @@
 Name: libuser
 Version: 0.62
-Release: 23.1%{?dist}
+Release: 23.2%{?dist}
 Group: System Environment/Base
 License: LGPLv2+
 URL: https://pagure.io/libuser
@@ -166,6 +166,9 @@ LC_ALL=C.UTF-8 python3 -c "import libuser"
 %{_datadir}/gtk-doc/html/*
 
 %changelog
+* Tue Oct 19 2021 Justin Vreeland <jvreeland@twitter.com> - 0.62-23.2
+- 'Bump/Add extraver for aarch64 rebuild'
+
 * Fri Apr 16 2021 Davide Cavalca <dcavalca@fb.com> - 0.62-23.1
 - Drop linuxdoc-tools dependency to resolve perl-libs conflict
 
