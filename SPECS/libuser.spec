@@ -1,6 +1,6 @@
 Name: libuser
 Version: 0.62
-Release: 23%{?dist}
+Release: 24%{?dist}
 Group: System Environment/Base
 License: LGPLv2+
 URL: https://pagure.io/libuser
