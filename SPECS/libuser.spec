@@ -1,6 +1,6 @@
 Name: libuser
 Version: 0.63
-Release: 10%{?dist}
+Release: 11%{?dist}
 License: LGPLv2+
 URL: https://pagure.io/libuser
 Source: http://releases.pagure.org/libuser/libuser-%{version}.tar.xz
@@ -17,7 +17,7 @@ BuildRequires: nscd
 BuildRequires: gcc
 # For %%check
 BuildRequires: openldap-clients
-BuildRequires: openldap-servers
+# BuildRequires: openldap-servers
 BuildRequires: openssl
 BuildRequires: make
 BuildRequires: bison
@@ -117,6 +117,10 @@ make
 %{_datadir}/gtk-doc/html/*
 
 %changelog
+* Fri Jul 15 2022 Tomas Halman <thalman@redhat.com> - 0.63-11
+- remove build dependency for openldap-server
+  Resolves: rhbz#2102876
+
 * Tue Aug 17 2021 Tomas Halman <thalman@redhat.com> - 0.63-10
 - Update changelog according git history
   Resolves: rhbz#1993633
