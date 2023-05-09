@@ -1,9 +1,12 @@
 Name: libuser
 Version: 0.63
-Release: 11%{?dist}
+Release: 12%{?dist}
 License: LGPLv2+
 URL: https://pagure.io/libuser
 Source: http://releases.pagure.org/libuser/libuser-%{version}.tar.xz
+Patch0001: 0001-man-typo.patch
+Patch0002: 0002-popt-memopy.patch
+
 BuildRequires: glib2-devel
 BuildRequires: linuxdoc-tools
 BuildRequires: pam-devel
@@ -60,7 +63,7 @@ the libuser library, which provides a Python 3 API for manipulating and
 administering user and group accounts.
 
 %prep
-%setup -qn libuser-%{version}
+%autosetup -n libuser-%{version} -p1
 
 %build
 ./autogen.sh
@@ -117,6 +120,11 @@ make
 %{_datadir}/gtk-doc/html/*
 
 %changelog
+* Thu Nov 10 2022 Tomas Halman <thalman@redhat.com> - 0.63-12
+- correct popt memory handling
+- Fix the manpage
+  Resolves: rhbz#2070943
+
 * Fri Jul 15 2022 Tomas Halman <thalman@redhat.com> - 0.63-11
 - remove build dependency for openldap-server
   Resolves: rhbz#2102876
