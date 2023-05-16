@@ -1,6 +1,6 @@
 Name: libuser
 Version: 0.62
-Release: 24%{?dist}
+Release: 25%{?dist}
 Group: System Environment/Base
 License: LGPLv2+
 URL: https://pagure.io/libuser
@@ -41,6 +41,7 @@ Patch5: 0005-files.c-Init-char-name-to-NULL.patch
 Patch6: 0006-merge_ent_array_duplicates-Only-use-values-if-valid.patch
 Patch7: 0007-editing_open-close-fd-after-we-ve-established-its-va.patch
 Patch8: 0008-lgroupmod-Emit-AUDIT_GRP_CHAUTHTOK-not-AUDIT_GRP_MGM.patch
+Patch9: 0009-man-typo.patch
 
 %description
 The libuser library implements a standardized interface for manipulating
@@ -84,6 +85,7 @@ administering user and group accounts.
 %patch6 -p1
 %patch7 -p1
 %patch8 -p1
+%patch9 -p1
 cp %{SOURCE1}  po/ja.po
 cp %{SOURCE2}  po/zh-Hans.po
 cp %{SOURCE3}  po/zh-Hant.po
@@ -166,6 +168,10 @@ LC_ALL=C.UTF-8 python3 -c "import libuser"
 %{_datadir}/gtk-doc/html/*
 
 %changelog
+* Tue Nov 29 2022 Tomas Halman <thalman@redhat.com> - 0.62-25
+- Man-page update
+- Resolves: rhbz#2070941 - small typo in lchage man page
+
 * Wed Jun 26 2019 Jakub Hrozek <jhrozek@redhat.com> - 0.62-23
 - Actually apply the patch from the previous build
 - Resolves: rhbz#1670997 - Amend the user lifecycle auditing
